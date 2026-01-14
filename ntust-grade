@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>成績查詢系統</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Microsoft JhengHei", Arial, sans-serif;
+            background-color: #ffffff;
+        }
+
+        /* 頂部導航欄 */
+        .navbar {
+            background-color: #2c2c2c;
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar-title {
+            font-size: 20px;
+        }
+
+        .navbar-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .navbar-links a {
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* 登入頁面 */
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: calc(100vh - 60px);
+            padding: 20px;
+        }
+
+        .login-box {
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .login-box h2 {
+            margin-bottom: 30px;
+            text-align: center;
+            color: #333;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: #ff5722;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .login-btn:hover {
+            background-color: #e64a19;
+        }
+
+        /* 主頁面 */
+        .main-container {
+            display: none;
+            padding: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+            background-color: transparent;
+        }
+
+        .home-icon {
+            background-color: white;
+            padding: 15px 20px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .info-card {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .info-table th,
+        .info-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .info-table th {
+            background-color: #f9f9f9;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .notice-box {
+            background-color: #fff3e0;
+            border-left: 4px solid #ff9800;
+            padding: 20px;
+            margin: 30px 0;
+        }
+
+        .notice-box h3 {
+            color: #e65100;
+            margin-bottom: 15px;
+        }
+
+        .notice-box ol {
+            margin-left: 20px;
+            line-height: 1.8;
+        }
+
+        /* 功能按鈕區 */
+        .function-section {
+            background-color: #ff5722;
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        .function-title {
+            color: white;
+            font-size: 20px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .function-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .function-btn {
+            background: white;
+            padding: 40px 20px;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.2s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .function-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .function-btn-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+            color: #666;
+        }
+
+        /* 成績查詢頁面 */
+        .grades-container {
+            display: none;
+            padding: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+            background-color: transparent;
+        }
+
+        .grades-title {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .info-banner {
+            background-color: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 15px 20px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+
+        .section-header {
+            background-color: #ffffff;
+            padding: 15px 20px;
+            margin: 20px 0 10px 0;
+            border-radius: 4px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            border: 1px solid #e0e0e0;
+        }
+
+        .section-header h3 {
+            font-size: 18px;
+            color: #333;
+        }
+
+        .grades-table {
+            width: 100%;
+            background: white;
+            border-collapse: collapse;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .grades-table th {
+            background-color: #f9f9f9;
+            padding: 15px;
+            text-align: center;
+            border-bottom: 2px solid #e0e0e0;
+            font-weight: bold;
+        }
+
+        .grades-table td {
+            padding: 12px 15px;
+            text-align: center;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .grades-table tr:hover {
+            background-color: #f5f5f5;
+        }
+
+        .notice-banner {
+            background-color: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .notice-banner h3 {
+            color: #1976d2;
+            margin-bottom: 10px;
+        }
+
+        .notice-banner ol {
+            margin-left: 20px;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .no-data {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+            background: white;
+            border-radius: 8px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #2c2c2c;
+            color: white;
+            margin-top: 40px;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- 導航欄 -->
+    <div class="navbar">
+        <div class="navbar-title">成績查詢系統</div>
+        <div class="navbar-links">
+            <a id="userNameDisplay" style="display: none;"></a>
+            <a onclick="switchLanguage()">English</a>
+            <a id="logoutBtn" onclick="logout()" style="display: none;">登出</a>
+        </div>
+    </div>
+
+    <!-- 登入頁面 -->
+    <div id="loginPage" class="login-container">
+        <div class="login-box">
+            <h2>登入系統</h2>
+            <form onsubmit="login(event)">
+                <div class="form-group">
+                    <label>學號</label>
+                    <input type="text" id="username" placeholder="請輸入學號" required>
+                </div>
+                <div class="form-group">
+                    <label>密碼</label>
+                    <input type="password" id="password" placeholder="請輸入密碼" required>
+                </div>
+                <button type="submit" class="login-btn">登入</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 主頁面 -->
+    <div id="mainPage" class="main-container">
+        <div class="home-icon">
+            <span>🏠</span> 基本資料
+        </div>
+
+        <div class="info-card">
+            <table class="info-table">
+                <thead>
+                    <tr>
+                        <th>學號</th>
+                        <th>姓名</th>
+                        <th>班級</th>
+                        <th>主修</th>
+                        <th>雙主修</th>
+                        <th>輔系</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>B11430036</td>
+                        <td>李佳芸</td>
+                        <td>四不分系一甲</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="notice-box">
+            <h3>說明：</h3>
+            <ol>
+                <li>修讀學年期 "921"代表92學年第1學期，"912"代表91學年第2學期，"91h"代表92學年暑期，依此類推。</li>
+                <li>於學期欄位中輸入"1"表上學期、"2"表下學期、"h"表暑期。</li>
+                <li>成績中若有為分數者之成績或成績未到，若有開關該務處成程組(大學部)、研教組(研究所)。</li>
+                <li>若有學分數空白，請洽教務處課務組更正。</li>
+                <li>為鼓勵同學實踐精神課程項目並貫徹教育資訊，只完整整實務課程目錄成績，可於網路即時查看成績核目錄，未採系或填答不充足，則待成績正式公告時方可查閱。</li>
+                <li>修習「教學實務」、「服務成長學習」之修習學分數不計入各系所應修畢學分數。</li>
+            </ol>
+        </div>
+
+        <div class="function-section">
+            <div class="function-title">
+                <span>🏠</span> 成績查詢
+            </div>
+            <div class="function-buttons">
+                <div class="function-btn" onclick="showGrades()">
+                    <div class="function-btn-icon">👥</div>
+                    <div>成績查詢</div>
+                </div>
+                <div class="function-btn" onclick="showGradeNotice()">
+                    <div class="function-btn-icon">👥</div>
+                    <div>列印學期通知成績單</div>
+                </div>
+                <div class="function-btn" onclick="showGradeDistribution()">
+                    <div class="function-btn-icon">👥</div>
+                    <div>列印成績分布表</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PDF顯示頁面 -->
+    <div id="pdfPage" class="grades-container" style="background-color: #525659;">
+        <div style="max-width: 900px; margin: 0 auto;">
+            <button class="login-btn" onclick="backToMainFromPdf()" style="max-width: 200px; margin: 20px auto; display: block; background-color: #2196f3;">返回主頁</button>
+            <div id="pdfContent" style="background: white; padding: 40px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.3);"></div>
+            <button class="login-btn" onclick="backToMainFromPdf()" style="max-width: 200px; margin: 20px auto; display: block; background-color: #2196f3;">返回主頁</button>
+        </div>
+    </div>
+
+    <!-- 成績查詢頁面 -->
+    <div id="gradesPage" class="grades-container">
+        <h2 class="grades-title">成績查詢</h2>
+
+        <div class="notice-banner">
+            <h3>通識課程向度別 A：人文素養、B：當代文明、C：美感與人生探索、D：社會與歷史文化、E：群己與制度發展、F：自然與生命科學、G：自主學習</h3>
+            <p>期末評價時間 1141 2025/11/28~2025/12/14</p>
+            <p>若顯示成績未到係因成績尚未經核可或未送交，等第制說明</p>
+            <ol>
+                <li>學分欄 ﹝﹞為教育學程課程，該科目及學分併入每學期修習學分總計，惟不計入畢業資格之審核。</li>
+                <li>學分欄<>為不計入學分課程，不計入畢業資格之審核。</li>
+                <li>學分欄#為不計入修習學分數及實得學分數課程。</li>
+            </ol>
+        </div>
+
+        <div class="section-header">
+            <h3>📚 歷年學業成績列表</h3>
+            <span>▲</span>
+        </div>
+
+        <table class="grades-table">
+            <thead>
+                <tr>
+                    <th>序</th>
+                    <th>學年期</th>
+                    <th>課程代碼</th>
+                    <th>課程名稱</th>
+                    <th>學分數</th>
+                    <th>成績</th>
+                    <th>備註說明</th>
+                    <th>通識向度</th>
+                    <th>遠距教學課程</th>
+                </tr>
+            </thead>
+            <tbody id="gradesTableBody">
+                <!-- 成績數據將通過 JavaScript 動態插入 -->
+            </tbody>
+        </table>
+
+        <button class="login-btn" onclick="backToMain()" style="max-width: 200px; margin: 20px auto; display: block; background-color: #2196f3;">返回主頁</button>
+    </div>
+
+    <div class="footer">
+        © 2026 -
+    </div>
+
+    <script>
+        // 成績數據
+        const gradesData = [
+            { seq: 1, year: '1141', code: 'BA4010701', name: '進入職場實務演練', credits: 1, grade: 'A', note: '', general: '', distance: '' },
+            { seq: 2, year: '1141', code: 'CC1011301', name: '校定英文能力檢測', credits: 0, grade: '通過', note: '', general: '', distance: '' },
+            { seq: 3, year: '1141', code: 'CC108A022', name: '全球英語溝通(上)', credits: 2, grade: 'A+', note: '', general: '', distance: '' },
+            { seq: 4, year: '1141', code: 'CC1257312', name: '新生中文說寫專題', credits: 3, grade: 'A+', note: '', general: '', distance: '' },
+            { seq: 5, year: '1141', code: 'EC1011301', name: '計算機程式與應用', credits: 3, grade: 'A+', note: '', general: '', distance: '' },
+            { seq: 6, year: '1141', code: 'EC161A001', name: '微積分(上)', credits: 4, grade: 'A', note: '', general: '', distance: '' },
+            { seq: 7, year: '1141', code: 'EC163A011', name: '物理(上)', credits: 3, grade: 'A', note: '', general: '', distance: '' },
+            { seq: 8, year: '1141', code: 'EE1408304', name: '計算機程式與應用實習', credits: 1, grade: 'A-', note: '', general: '', distance: '' },
+            { seq: 9, year: '1141', code: 'EE3403302', name: '數位邏輯', credits: 3, grade: 'A+', note: '', general: '', distance: '' },
+            { seq: 10, year: '1141', code: 'ET173A001', name: '物理實習(上)', credits: 1, grade: 'A-', note: '', general: '', distance: '' },
+            { seq: 11, year: '1141', code: 'GE3727301', name: '臺灣庶民生活史', credits: 2, grade: 'A+', note: '', general: 'D', distance: '' },
+            { seq: 12, year: '1141', code: 'PE116A011', name: '體育(游泳)(上)', credits: 0, grade: 'B-', note: '', general: '', distance: '' },
+            { seq: 13, year: '1141', code: 'TCG173301', name: '親密關係暴力事件案例探討', credits: 2, grade: 'A', note: '', general: 'E', distance: '' }
+        ];
+
+        // 登入功能
+        function login(event) {
+            event.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            // 簡單驗證 (實際應用中應該使用後端驗證)
+            if (username === 'B11430036' && password === 'Min29866993+') {
+                document.getElementById('loginPage').style.display = 'none';
+                document.getElementById('mainPage').style.display = 'block';
+                document.getElementById('userNameDisplay').style.display = 'block';
+                document.getElementById('userNameDisplay').textContent = '李佳芸';
+                document.getElementById('logoutBtn').style.display = 'block';
+            } else {
+                alert('帳號或密碼錯誤！');
+            }
+        }
+
+        // 登出功能
+        function logout() {
+            document.getElementById('loginPage').style.display = 'flex';
+            document.getElementById('mainPage').style.display = 'none';
+            document.getElementById('gradesPage').style.display = 'none';
+            document.getElementById('userNameDisplay').style.display = 'none';
+            document.getElementById('logoutBtn').style.display = 'none';
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+        }
+
+        // 顯示成績頁面
+        function showGrades() {
+            document.getElementById('mainPage').style.display = 'none';
+            document.getElementById('gradesPage').style.display = 'block';
+            loadGrades();
+        }
+
+        // 返回主頁
+        function backToMain() {
+            document.getElementById('gradesPage').style.display = 'none';
+            document.getElementById('mainPage').style.display = 'block';
+        }
+
+        // 載入成績數據
+        function loadGrades() {
+            const tbody = document.getElementById('gradesTableBody');
+            tbody.innerHTML = '';
+
+            gradesData.forEach(grade => {
+                const row = document.createElement('tr');
+
+                row.innerHTML = `
+                    <td>${grade.seq}</td>
+                    <td>${grade.year}</td>
+                    <td>${grade.code}</td>
+                    <td style="text-align: left;">${grade.name}</td>
+                    <td>${grade.credits}</td>
+                    <td>${grade.grade}</td>
+                    <td>${grade.note}</td>
+                    <td>${grade.general}</td>
+                    <td>${grade.distance}</td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        // 語言切換 (示意功能)
+        function switchLanguage() {
+            alert('語言切換功能尚未實作');
+        }
+
+        // 顯示成績通知單
+        function showGradeNotice() {
+            alert('成績通知單功能開發中，請先使用「成績查詢」功能查看您的成績。');
+        }
+
+        // 顯示成績分布表
+        function showGradeDistribution() {
+            alert('成績分布表功能開發中，請先使用「成績查詢」功能查看您的成績。');
+        }
+
+        // 從PDF頁面返回主頁
+        function backToMainFromPdf() {
+            document.getElementById('pdfPage').style.display = 'none';
+            document.getElementById('mainPage').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
