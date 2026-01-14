@@ -265,8 +265,16 @@
             border-bottom: 1px solid #e0e0e0;
         }
 
-        .grades-table tr:hover {
+        .grades-table tr:nth-child(odd) {
             background-color: #f5f5f5;
+        }
+
+        .grades-table tr:nth-child(even) {
+            background-color: #ffffff;
+        }
+
+        .grades-table tr:hover {
+            opacity: 0.9;
         }
 
         .notice-banner {
@@ -288,24 +296,12 @@
             color: #555;
         }
 
-        .no-data {
-            text-align: center;
-            padding: 40px;
-            color: #999;
-            background: white;
-            border-radius: 8px;
-        }
-
         .footer {
             text-align: center;
             padding: 20px;
             background-color: #2c2c2c;
             color: white;
             margin-top: 40px;
-        }
-
-        .hidden {
-            display: none;
         }
     </style>
 </head>
@@ -417,12 +413,11 @@
 
         <div class="notice-banner">
             <h3>通識課程向度別 A：人文素養、B：當代文明、C：美感與人生探索、D：社會與歷史文化、E：群己與制度發展、F：自然與生命科學、G：自主學習</h3>
-            <p>期末評價時間 1141 2025/11/28~2025/12/14</p>
             <p>若顯示成績未到係因成績尚未經核可或未送交，等第制說明</p>
             <ol>
-                <li>學分欄 ﹝﹞為教育學程課程，該科目及學分併入每學期修習學分總計，惟不計入畢業資格之審核。</li>
-                <li>學分欄<>為不計入學分課程，不計入畢業資格之審核。</li>
-                <li>學分欄#為不計入修習學分數及實得學分數課程。</li>
+                <li>學分欄 [ ] 為教育學程課程，該科目及學分併入每學期修習學分總計，惟不計入畢業資格之審核。</li>
+                <li>學分欄 &lt; &gt; 為不計入學分課程，不計入畢業資格之審核。</li>
+                <li>學分欄 # 為不計入修習學分數及實得學分數課程。</li>
             </ol>
         </div>
 
@@ -547,12 +542,12 @@
 
         // 顯示成績通知單
         function showGradeNotice() {
-            alert('成績通知單功能開發中，請先使用「成績查詢」功能查看您的成績。');
+            alert('error');
         }
 
         // 顯示成績分布表
         function showGradeDistribution() {
-            alert('成績分布表功能開發中，請先使用「成績查詢」功能查看您的成績。');
+            alert('error');
         }
 
         // 從PDF頁面返回主頁
